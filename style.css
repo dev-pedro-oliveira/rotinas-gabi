@@ -1,0 +1,385 @@
+/* ========================================================= */
+/* BLOCO 0: FONTE PERSONALIZADA (Chubby Cheeks) — OPCIONAL    */
+/* ========================================================= */
+
+/* Se você conseguir o arquivo da fonte Chubby Cheeks (ex.: um
+   .woff2 ou .ttf), coloque-o na pasta do projeto e descomente
+   o bloco abaixo. Depois, troque "Baloo 2" por "Chubby Cheeks"
+   na propriedade font-family do body (BLOCO 2).
+
+@font-face {
+  font-family: 'Chubby Cheeks';
+  src: url('fontes/chubby-cheeks.woff2') format('woff2'),
+       url('fontes/chubby-cheeks.ttf') format('truetype');
+  font-display: swap;
+}
+*/
+
+/* ========================================================= */
+/* BLOCO 1: RESET e VARIÁVEIS                                 */
+/* ========================================================= */
+
+/* O "reset": navegadores aplicam margens e espaçamentos
+   invisíveis por padrão, e cada um faz um pouco diferente.
+   Isto zera tudo pra começarmos de uma base previsível. */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* faz padding/borda NÃO aumentarem o tamanho total do elemento */
+}
+
+/* Variáveis CSS: definimos as cores UMA vez aqui e reusamos
+   no resto do arquivo com var(...). Se um dia quiser mudar a
+   cor do app, muda só aqui e tudo se atualiza. */
+:root {
+  --cor-fundo: #fff7e6;        /* creme suave */
+  --cor-primaria: #ff8fab;     /* rosa */
+  --cor-secundaria: #8ecae6;   /* azul céu */
+  --cor-sucesso: #95d5b2;      /* verde do toggle ligado */
+  --cor-texto: #5a4a42;        /* marrom suave, mais gentil que preto puro */
+  --cor-destaque: #ff7b00;     /* laranja vivo para a primeira letra */
+  --sombra: 0 4px 12px rgba(0, 0, 0, 0.12);
+  --arredondado: 20px;
+}
+
+/* ========================================================= */
+/* BLOCO 2: CORPO e FUNDO                                     */
+/* ========================================================= */
+
+body {
+  /* Para usar a Chubby Cheeks depois: troque 'Baloo 2' por
+     'Chubby Cheeks' (mantendo o restante como reserva). */
+  font-family: 'Baloo 2', 'Comic Sans MS', sans-serif;
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  min-height: 100vh; /* ocupa a altura inteira da tela, no mínimo */
+  padding: 16px;
+}
+
+/* ========================================================= */
+/* BLOCO 3: SISTEMA DE TELAS (a parte mais importante!)       */
+/* ========================================================= */
+
+/* Toda tela começa ESCONDIDA por padrão... */
+.tela {
+  display: none;
+  max-width: 600px;   /* não deixa esticar demais em telas grandes */
+  margin: 0 auto;     /* centraliza horizontalmente */
+}
+
+/* ...e só aparece quando ALÉM de .tela ela também tiver .ativa.
+   O JavaScript vai só adicionar/remover a classe "ativa". */
+.tela.ativa {
+  display: block;
+  animation: fade-in 0.4s ease; /* a transição suave que você pediu */
+}
+
+/* A animação em si: começa invisível e levemente pra baixo,
+   e termina visível na posição certa. */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ========================================================= */
+/* BLOCO 3.5: A PRIMEIRA LETRA DESTACADA (alfabetização)     */
+/* ========================================================= */
+
+/* Pinta a primeira letra de cada palavra com a cor de destaque
+   e a deixa um pouco maior, ajudando na fase de leitura. */
+.primeira {
+  color: var(--cor-destaque);
+  font-size: 1.2em;   /* 'em' = relativo ao texto ao redor, então cresce junto */
+  font-weight: 800;
+}
+
+/* ========================================================= */
+/* BLOCO 4: TELA INICIAL e CARDS                             */
+/* ========================================================= */
+
+h1 {
+  text-align: center;
+  font-size: 2.4rem;
+  margin: 24px 0 8px;
+}
+
+#tela-inicial p {
+  text-align: center;
+  margin-bottom: 32px;
+  font-size: 1.2rem;
+}
+
+.cards {
+  display: flex;          /* coloca os dois cards lado a lado */
+  flex-direction: column; /* mas no celular, empilhados verticalmente */
+  gap: 20px;              /* espaço entre eles */
+  align-items: center;
+}
+
+.card {
+  width: 100%;
+  max-width: 320px;
+  padding: 24px;
+  border: none;
+  border-radius: var(--arredondado);
+  background-color: var(--cor-primaria);
+  color: white;
+  font-size: 1.6rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: var(--sombra);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  transition: transform 0.2s; /* anima o "crescer" ao passar o mouse */
+}
+
+/* Nos cards, a primeira letra fica branca com leve brilho,
+   já que o fundo colorido não combina com o laranja. */
+.card .primeira {
+  color: white;
+  text-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+}
+
+/* O segundo card (noite) com a cor azul, pra diferenciar */
+.card[data-rotina="rotina-noite"] {
+  background-color: var(--cor-secundaria);
+}
+
+/* Feedback ao interagir: o card cresce um pouquinho */
+.card:hover {
+  transform: scale(1.05);
+}
+
+.card img {
+  width: 110px;
+  height: 110px;
+  object-fit: contain; /* a imagem se ajusta sem distorcer */
+}
+
+/* ========================================================= */
+/* BLOCO 5: BOTÃO VOLTAR e TÍTULOS DAS ROTINAS               */
+/* ========================================================= */
+
+.voltar {
+  background: none;
+  border: none;
+  font-family: inherit; /* usa a mesma fonte do resto do app */
+  font-size: 1.1rem;
+  color: var(--cor-texto);
+  cursor: pointer;
+  padding: 8px;
+  margin-bottom: 8px;
+}
+
+h2 {
+  text-align: center;
+  font-size: 1.8rem;
+  margin-bottom: 24px;
+}
+
+/* ========================================================= */
+/* BLOCO 6: LISTA DE TAREFAS                                  */
+/* ========================================================= */
+
+.lista-tarefas {
+  list-style: none; /* tira as bolinhas padrão da <ul> */
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tarefa {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background-color: white;
+  padding: 14px;
+  border-radius: var(--arredondado);
+  box-shadow: var(--sombra);
+}
+
+/* ÍCONES MAIORES: a imagem ganha destaque, já que o texto
+   é só uma síntese curta da tarefa. */
+.tarefa img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  flex-shrink: 0; /* impede a imagem de "encolher" quando o texto é longo */
+}
+
+.descricao {
+  flex-grow: 1; /* o texto ocupa todo o espaço sobrando, empurrando o toggle pra direita */
+  font-size: 1.4rem;
+  font-weight: 600;
+}
+
+/* ========================================================= */
+/* BLOCO 7: O TOGGLE DESLIZANTE (a "mágica" do checkbox)      */
+/* ========================================================= */
+
+/* O container do interruptor: define o tamanho da "trilha" */
+.switch {
+  position: relative; /* serve de referência pra bolinha se posicionar dentro */
+  display: inline-block;
+  width: 60px;
+  height: 34px;
+  flex-shrink: 0;
+}
+
+/* Esconde o checkbox feio de verdade — mas ele continua lá,
+   funcionando e guardando o estado. Só ficou invisível. */
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* A "trilha" do interruptor (o fundo arredondado) */
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0; left: 0; right: 0; bottom: 0; /* preenche todo o .switch */
+  background-color: #ccc; /* cinza = desligado */
+  border-radius: 34px;
+  transition: 0.3s; /* anima a troca de cor */
+}
+
+/* A bolinha branca que desliza. Usamos ::before pra criar
+   um elemento decorativo sem precisar de outra tag no HTML. */
+.slider::before {
+  content: "";
+  position: absolute;
+  height: 26px;
+  width: 26px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  border-radius: 50%; /* deixa redonda */
+  transition: 0.3s;
+}
+
+/* AQUI a mágica acontece: QUANDO o checkbox está :checked,
+   estilizamos o .slider que vem logo depois dele (+) */
+.switch input:checked + .slider {
+  background-color: var(--cor-sucesso); /* fica verde */
+}
+
+/* ...e empurramos a bolinha 26px pra direita */
+.switch input:checked + .slider::before {
+  transform: translateX(26px);
+}
+
+/* ========================================================= */
+/* BLOCO 8: MODAL DE PARABÉNS                                 */
+/* ========================================================= */
+
+/* Começa escondido. Cobre a tela inteira com um fundo escurecido. */
+.modal {
+  display: none;
+  position: fixed; /* fica grudado na tela, mesmo se rolar a página */
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5); /* preto semi-transparente */
+  justify-content: center;
+  align-items: center;
+  z-index: 10; /* fica POR CIMA de tudo */
+}
+
+/* Quando o JS adicionar a classe "ativo", o modal aparece.
+   Trocamos pra flex (não block) pra centralizar o conteúdo. */
+.modal.ativo {
+  display: flex;
+  animation: fade-in 0.4s ease;
+}
+
+.modal-conteudo {
+  background-color: white;
+  padding: 32px;
+  border-radius: var(--arredondado);
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+  box-shadow: var(--sombra);
+}
+
+.modal-conteudo h2 {
+  margin-bottom: 16px;
+}
+
+.recompensa {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--cor-primaria);
+  margin: 16px 0;
+}
+
+/* CENTRALIZADA: display block + margin auto divide o espaço
+   sobrando igualmente dos dois lados, centralizando a imagem. */
+#img-recompensa {
+  display: block;
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+  margin: 16px auto;
+}
+
+#btn-fechar-modal {
+  margin-top: 16px;
+  padding: 14px 28px;
+  border: none;
+  border-radius: var(--arredondado);
+  font-family: inherit; /* usa a mesma fonte do app */
+  background-color: var(--cor-sucesso);
+  color: white;
+  font-size: 1.2rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* ========================================================= */
+/* BLOCO 9: CONFETE                                           */
+/* ========================================================= */
+
+/* O container cobre a tela inteira, mas "deixa passar" os
+   cliques (pointer-events: none) para não atrapalhar o botão. */
+#confete {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* cliques atravessam, como se não existisse */
+  overflow: hidden;     /* esconde pedaços que saiam pelas laterais */
+  z-index: 20;          /* fica ACIMA do modal (que é z-index 10) */
+}
+
+/* Cada pedacinho de confete. A cor, a posição horizontal e a
+   velocidade são definidas pelo JavaScript, individualmente. */
+.confete-pedaco {
+  position: absolute;
+  top: -20px;        /* começa logo acima da tela */
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  /* o nome da animação é "cair"; duração/atraso vêm do JS */
+  animation-name: cair;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+/* A animação de queda: do topo até passar do fim da tela,
+   girando enquanto cai. 105vh = um pouco além da altura visível. */
+@keyframes cair {
+  to {
+    transform: translateY(105vh) rotate(720deg);
+  }
+}

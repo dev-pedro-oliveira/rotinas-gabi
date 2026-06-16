@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <!-- viewport: ESSENCIAL para o site ser responsivo no celular.
+       Diz ao navegador "use a largura real do aparelho, não finja ser desktop". -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rotinas da Gabi</title>
+
+  <!-- Importa a fonte "Baloo 2" do Google Fonts (redondinha e amigável).
+       Estas duas primeiras linhas (preconnect) só aceleram o carregamento. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;800&display=swap" rel="stylesheet">
+
+  <!-- CSS já ativo -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========================================================= -->
+  <!-- TELA 1: INICIAL (a única visível no começo)               -->
+  <!-- ========================================================= -->
+  <section id="tela-inicial" class="tela ativa">
+    <h1>Rotinas da Gabi</h1>
+    <p>O que vamos fazer agora?</p>
+
+    <div class="cards">
+      <!-- data-rotina é um "gancho" que o JS vai ler para saber
+           qual tela abrir. A primeira letra do texto fica numa
+           tag <span class="primeira"> para ser colorida pelo CSS. -->
+      <button class="card" data-rotina="rotina-manha">
+        <!-- 👉 Imagem do SOL. Troque o caminho se usar outro nome. -->
+        <img src="imagens/sol.png" alt="Sol sorrindo">
+        <span><span class="primeira">M</span>anhã</span>
+      </button>
+
+      <button class="card" data-rotina="rotina-noite">
+        <!-- 👉 Imagem da LUA. Troque o caminho se usar outro nome. -->
+        <img src="imagens/lua.png" alt="Lua sorrindo">
+        <span><span class="primeira">N</span>oite</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- TELA 2: ROTINA DA MANHÃ                                    -->
+  <!-- ========================================================= -->
+  <section id="rotina-manha" class="tela">
+    <!-- data-destino diz pra onde o "Voltar" leva -->
+    <button class="voltar" data-destino="tela-inicial">← Voltar</button>
+    <h2>Rotina da Manhã ☀️</h2>
+
+    <ul class="lista-tarefas">
+
+      <!-- ANATOMIA DE UMA TAREFA (todas seguem este molde):
+           1) imagem  2) texto curto  3) toggle (interruptor)
+           A primeira letra fica em <span class="primeira"> para
+           ser colorida (ajuda na alfabetização). O alt da imagem
+           continua descritivo (para leitores de tela e p/ você).
+           O data-id é o "nome" único do toggle (localStorage). -->
+      <li class="tarefa">
+        <!-- 👉 Imagem "Arrumar a cama" -->
+        <img src="imagens/cama.png" alt="Arrumar a cama">
+        <span class="descricao"><span class="primeira">C</span>ama</span>
+        <!-- O toggle: um checkbox REAL (invisível) + um <span> que
+             o CSS vai transformar no interruptor deslizante. -->
+        <label class="switch">
+          <input type="checkbox" class="check-tarefa" data-id="manha-cama">
+          <span class="slider"></span>
+        </label>
+      </li>
+
+      <li class="tarefa">
+        <!-- 👉 Imagem "Café" -->
+        <img src="imagens/cafe.png" alt="Tomar café da manhã">
+        <span class="descricao"><span class="primeira">C</span>afé</span>
+        <label class="switch">
+          <input type="checkbox" class="check-tarefa" data-id="manha-cafe">
+          <span class="slider"></span>
+        </label>
+      </li>
+
+      <li class="tarefa">
+        <!-- 👉 Imagem "Pratos" -->
+        <img src="imagens/pratos.png" alt="Colocar os pratos na pia">
+        <span class="descricao"><span class="primeira">P</span>ratos</span>
+        <label class="switch">
+          <input type="checkbox" class="check-tarefa" data-id="manha-pratos">
+          <span class="slider"></span>
+        </label>
+      </li>
+
+      <li class="tarefa">
+        <!-- 👉 Imagem "Remédio" -->
+        <img src="imagens/remedio.png" alt="Tomar os remédios">
+        <span class="descricao"><span class="primeira">R</span>emédio</span>
+        <label class="switch">
+          <input type="checkbox" class="check-tarefa" data-id="manha-remedio">
+          <span class="slider"></span>
+        </label>
+      </li>
+
+      <li class="tarefa">
+        <!-- 👉 Imagem "Dentes" -->
+        <img src="imagens/dentes.png" alt="Escovar os dentes">
+        <span class="descricao"><span class="primeira">D</span>entes</span>
+        <label class="switch">
+          <input type="checkbox" class="check-tarefa" data-id="manha-dentes">
+          <span class="slider"></span>
+        </label>
+      </li>
+
+      <li class="tarefa">
+        <!-- 👉 Imagem "Uniforme" -->
+        <img src="imagens/uniforme.png" alt="Colocar o uniforme">
+        <span class="descricao"><span class="primeira">U</span>niforme</span>
+        <label class="switch">
+          <input type="checkbox" class="check-tarefa" data-id="manha-uniforme">
+          <span class="slider"></span>
+        </label>
+      </li>
+
+      <li class="tarefa">
+        <!-- 👉 Imagem "Cabelo" -->
+        <img src="imagens/cabelo.png" alt="Pentear os cabelos">
+        <span class="descricao"><span class="primeira">C</span>abelo</span>
+        <label class="switch">
+          <input type="checkbox" class="check-tarefa" data-id="manha-cabelo">
+          <span class="slider"></span>
+        </label>
+      </li>
+
+      <li class="tarefa">
+        <!-- 👉 Imagem "Sapatos" -->
+        <img src="imagens/sapatos.png" alt="Calçar os sapatos">
+        <span class="descricao"><span class="primeira">S</span>apatos</span>
+        <label class="switch">
+          <input type="checkbox" class="check-tarefa" data-id="manha-sapatos">
+          <span class="slider"></span>
+        </label>
+      </li>
+
+    </ul>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- TELA 3: ROTINA DA NOITE                                    -->
+  <!-- ========================================================= -->
+  <section id="rotina-noite" class="tela">
+    <button class="voltar" data-destino="tela-inicial">← Voltar</button>
+    <h2>Rotina da Noite 🌙</h2>
+
+    <ul class="lista-tarefas">
+
+      <li class="tarefa">
+        <!-- 👉 Imagem "Jantar" -->
+        <img src="imagens/jantar.png" alt="Comer o lanche ou o jantar">
+        <span class="descricao"><span class="primeira">J</span>antar</span>
+        <label class="switch">
+          <input type="checkbox" class="check-tarefa" data-id="noite-jantar">
+          <span class="slider"></span>
+        </label>
+      </li>
+
+      <li class="tarefa">
+        <!-- 👉 Imagem "Pratos" (mesma da manhã) -->
+        <img src="imagens/pratos.png" alt="Colocar os pratos na pia">
+        <span class="descricao"><span class="primeira">P</span>ratos</span>
+        <label class="switch">
+          <input type="checkbox" class="check-tarefa" data-id="noite-pratos">
+          <span class="slider"></span>
+        </label>
+      </li>
+
+      <li class="tarefa">
+        <!-- 👉 Imagem "Remédio" (mesma da manhã) -->
+        <img src="imagens/remedio.png" alt="Tomar os remédios">
+        <span class="descricao"><span class="primeira">R</span>emédio</span>
+        <label class="switch">
+          <input type="checkbox" class="check-tarefa" data-id="noite-remedio">
+          <span class="slider"></span>
+        </label>
+      </li>
+
+      <li class="tarefa">
+        <!-- 👉 Imagem "Dentes" (mesma da manhã) -->
+        <img src="imagens/dentes.png" alt="Escovar os dentes">
+        <span class="descricao"><span class="primeira">D</span>entes</span>
+        <label class="switch">
+          <input type="checkbox" class="check-tarefa" data-id="noite-dentes">
+          <span class="slider"></span>
+        </label>
+      </li>
+
+      <li class="tarefa">
+        <!-- 👉 Imagem "Xixi" -->
+        <img src="imagens/xixi.png" alt="Fazer xixi">
+        <span class="descricao"><span class="primeira">X</span>ixi</span>
+        <label class="switch">
+          <input type="checkbox" class="check-tarefa" data-id="noite-xixi">
+          <span class="slider"></span>
+        </label>
+      </li>
+
+      <li class="tarefa">
+        <!-- 👉 Imagem "Pijama" -->
+        <img src="imagens/pijama.png" alt="Colocar o pijama">
+        <span class="descricao"><span class="primeira">P</span>ijama</span>
+        <label class="switch">
+          <input type="checkbox" class="check-tarefa" data-id="noite-pijama">
+          <span class="slider"></span>
+        </label>
+      </li>
+
+      <li class="tarefa">
+        <!-- 👉 Imagem "Livros" -->
+        <img src="imagens/livros.png" alt="Ler livros">
+        <span class="descricao"><span class="primeira">L</span>ivros</span>
+        <label class="switch">
+          <input type="checkbox" class="check-tarefa" data-id="noite-livros">
+          <span class="slider"></span>
+        </label>
+      </li>
+
+    </ul>
+  </section>
+
+  <!-- ========================================================= -->
+  <!-- MODAL DE PARABÉNS (fica escondido até a rotina terminar)   -->
+  <!-- ========================================================= -->
+  <div id="modal-parabens" class="modal">
+    <div class="modal-conteudo">
+      <h2>🎉 Parabéns, Gabi! 🎉</h2>
+      <p>Você terminou toda a rotina!</p>
+
+      <p>Sua recompensa é:</p>
+      <!-- O JS vai escrever a recompensa sorteada aqui dentro -->
+      <p id="texto-recompensa" class="recompensa"></p>
+
+      <!-- O JS vai trocar o src desta imagem conforme a recompensa.
+           Começa vazio de propósito; quem preenche é o script.js. -->
+      <img id="img-recompensa" src="" alt="Recompensa">
+
+      <button id="btn-fechar-modal">Voltar ao início</button>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- CONTAINER DO CONFETE                                       -->
+  <!-- Fica vazio. O JavaScript vai FABRICAR os pedacinhos e      -->
+  <!-- colocá-los aqui dentro no momento da comemoração.          -->
+  <!-- ========================================================= -->
+  <div id="confete"></div>
+
+  <!-- Lógica do app agora ativa -->
+  <script src="script.js"></script>
+
+</body>
+</html>
